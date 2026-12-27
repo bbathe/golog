@@ -15,18 +15,22 @@ import (
 )
 
 var (
-	// regex's to extract data fields
-	reStationCallsign = regexp.MustCompile(`(?i)^station_callsign:(\d+)>(.+)`)
-	reBand            = regexp.MustCompile(`(?i)^band:(\d+)>(.+)`)
-	reCall            = regexp.MustCompile(`(?i)^call:(\d+)>(.+)`)
-	reMode            = regexp.MustCompile(`(?i)^mode:(\d+)>(.+)`)
-	reSubmode         = regexp.MustCompile(`(?i)^submode:(\d+)>(.+)`)
-	reDate            = regexp.MustCompile(`(?i)^qso_date:(\d+)>(.+)`)
-	reTimeOn          = regexp.MustCompile(`(?i)^time_on:(\d+)>(.+)`)
-	reTimeOff         = regexp.MustCompile(`(?i)^time_off:(\d+)>(.+)`)
-	reRSTRcvd         = regexp.MustCompile(`(?i)^rst_rcvd:(\d+)>(.+)`)
-	reRSTSent         = regexp.MustCompile(`(?i)^rst_sent:(\d+)>(.+)`)
+	reStationCallsign = fieldPattern("station_callsign", "S")
+	reBand            = fieldPattern("band", "E")
+	reCall            = fieldPattern("call", "S")
+	reMode            = fieldPattern("mode", "E")
+	reSubmode         = fieldPattern("submode", "S")
+	reDate            = fieldPattern("qso_date", "D")
+	reTimeOn          = fieldPattern("time_on", "T")
+	reTimeOff         = fieldPattern("time_off", "T")
+	reRSTRcvd         = fieldPattern("rst_rcvd", "S")
+	reRSTSent         = fieldPattern("rst_sent", "S")
 )
+
+// ADIF allows both <field:length> and <field:length:type>.
+func fieldPattern(name, dataType string) *regexp.Regexp {
+	return regexp.MustCompile(`(?i)^` + name + `:(\d+)(?::` + dataType + `)?>(.+)`)
+}
 
 // extractValue does the work to pull the value out of the ADIF field
 func extractValue(s string, r *regexp.Regexp) *string {
