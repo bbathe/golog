@@ -198,7 +198,7 @@ func OptionsWindow(parent *walk.MainWindow) error {
 		configForm = configDlg.Form()
 
 		// start message loop
-		configDlg.Run()
+		runDialog(configDlg, parent)
 	}
 
 	return nil

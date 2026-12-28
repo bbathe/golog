@@ -160,7 +160,7 @@ func importADIF(parent walk.Form) error {
 	}
 
 	// start message loop
-	adifDlg.Run()
+	runDialog(adifDlg, parent)
 
 	return nil
 }
