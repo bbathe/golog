@@ -20,6 +20,14 @@ var (
 	modelModes *ModeLookupModel
 
 	configForm walk.Form
+
+	// Pages are populated before they join the tab widget, so they still
+	// report the 8pt default. A browse button with its own font then stops
+	// the later dialog-font walk, and the controls after it stay at 8pt.
+	optionsTabFont = declarative.Font{
+		Family:    "MS Shell Dlg 2",
+		PointSize: 10,
+	}
 )
 
 func persistConfigChanges() error {
@@ -206,6 +214,7 @@ func tabConfigGeneral() declarative.TabPage {
 
 	return declarative.TabPage{
 		Title:  "General",
+		Font:   optionsTabFont,
 		Layout: declarative.VBox{Alignment: declarative.AlignHNearVNear},
 		Children: []declarative.Widget{
 			declarative.Composite{
@@ -459,6 +468,7 @@ func tabConfigSourceFiles() declarative.TabPage {
 
 	return declarative.TabPage{
 		Title:  "Source Files",
+		Font:   optionsTabFont,
 		Layout: declarative.VBox{Alignment: declarative.AlignHNearVNear},
 		Children: []declarative.Widget{
 			declarative.Composite{
@@ -571,6 +581,7 @@ func tabConfigLogbookServices() declarative.TabPage {
 
 	return declarative.TabPage{
 		Title:  "Logbook Services",
+		Font:   optionsTabFont,
 		Layout: declarative.VBox{Alignment: declarative.AlignHNearVNear},
 		Children: []declarative.Widget{
 			declarative.Composite{
@@ -789,6 +800,7 @@ func tabConfigDXClusters() declarative.TabPage {
 
 	return declarative.TabPage{
 		Title:  "DX Clusters",
+		Font:   optionsTabFont,
 		Layout: declarative.VBox{Alignment: declarative.AlignHNearVNear},
 		Children: []declarative.Widget{
 			declarative.Composite{
@@ -1064,6 +1076,7 @@ func tabConfigLookups() declarative.TabPage {
 
 	return declarative.TabPage{
 		Title:  "Lookups",
+		Font:   optionsTabFont,
 		Layout: declarative.VBox{Alignment: declarative.AlignHNearVNear},
 		Children: []declarative.Widget{
 			declarative.Composite{
