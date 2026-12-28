@@ -89,13 +89,17 @@ func OptionsWindow(parent *walk.MainWindow) error {
 									return
 								}
 
-								configWin.Close()
+								if err := configWin.Close(); err != nil {
+									log.Printf("%+v", err)
+								}
 							},
 						},
 						declarative.PushButton{
 							Text: "Cancel",
 							OnClicked: func() {
-								configWin.Close()
+								if err := configWin.Close(); err != nil {
+									log.Printf("%+v", err)
+								}
 							},
 						},
 					},

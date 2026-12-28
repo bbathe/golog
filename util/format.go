@@ -38,7 +38,7 @@ func FormatFrequency(freq string) string {
 
 	buf := make([]byte, groups*(groupLen+sepLen)+len(s1)-(groups*groupLen))
 
-	// move over in groups of 3, adding seperator
+	// move over in groups of 3, adding separator
 	startOffset += groupLen
 	p := len(s1)
 	q := len(buf)

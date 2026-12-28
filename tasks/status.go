@@ -20,7 +20,7 @@ const (
 	TaskStatusNotRunning
 )
 
-// allow callers to register to recieve event after any status change occurs
+// allow callers to register to receive event after any status change occurs
 type TaskStatusChangeEventHandler func([]GoLogTaskStatus)
 
 func Attach(handler TaskStatusChangeEventHandler) int {

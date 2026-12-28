@@ -87,7 +87,11 @@ func uploadQSOsToClublog(qsos []qso.QSO) error {
 			log.Printf("%+v", err)
 			return err
 		}
-		defer f.Close()
+		defer func() {
+			if cerr := f.Close(); cerr != nil {
+				log.Printf("%+v", cerr)
+			}
+		}()
 
 		// create & populate form part with file data
 		p, err := w.CreateFormFile("file", filepath.Base(fname))
@@ -167,7 +171,11 @@ func uploadQSOsToClublog(qsos []qso.QSO) error {
 		log.Printf("%+v", err)
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() {
+		if cerr := resp.Body.Close(); cerr != nil {
+			log.Printf("%+v", cerr)
+		}
+	}()
 
 	// get response body
 	respBody, err := io.ReadAll(resp.Body)

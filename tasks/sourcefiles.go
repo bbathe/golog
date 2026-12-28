@@ -35,7 +35,11 @@ func SourceFiles() error {
 			log.Printf("%+v", err)
 			return err
 		}
-		defer f.Close()
+		defer func() {
+			if cerr := f.Close(); cerr != nil {
+				log.Printf("%+v", cerr)
+			}
+		}()
 
 		// get to last location
 		_, err = f.Seek(wf.Offset, 0)

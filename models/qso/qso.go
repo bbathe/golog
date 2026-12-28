@@ -162,6 +162,15 @@ var (
 	handlers []QSOChangeEventHandler
 )
 
+func closeNamedStmt(stmt *sqlx.NamedStmt) {
+	if stmt == nil {
+		return
+	}
+	if err := stmt.Close(); err != nil {
+		log.Printf("%+v", err)
+	}
+}
+
 // rollbackQSOTx rolls back tx when the caller's error is set.
 // A rollback failure is logged and the original error is left in place.
 func rollbackQSOTx(tx *sqlx.Tx, errp *error) {
@@ -173,7 +182,7 @@ func rollbackQSOTx(tx *sqlx.Tx, errp *error) {
 	}
 }
 
-// allow callers to register to recieve event after any qso changes occur
+// allow callers to register to receive event after any qso changes occur
 type QSOChangeEventHandler func()
 
 func Attach(handler QSOChangeEventHandler) int {
@@ -266,6 +275,7 @@ func (qso *QSO) Add() error {
 		log.Printf("%+v", err)
 		return err
 	}
+	defer closeNamedStmt(qsoInsert)
 
 	_, err = qsoInsert.Exec(qso)
 	if err != nil {
@@ -301,6 +311,7 @@ func BulkAdd(qsos []QSO) error {
 		log.Printf("%+v", err)
 		return err
 	}
+	defer closeNamedStmt(qsoInsert)
 
 	// insert all qsos
 	for _, qso := range qsos {
@@ -362,6 +373,7 @@ func (qso *QSO) UpdateOnlyQSO() error {
 
 	var qsos []QSO
 	err = q.Select(&qsos, qso)
+	closeNamedStmt(q)
 	if err != nil {
 		log.Printf("%+v", err)
 		return err
@@ -380,6 +392,7 @@ func (qso *QSO) UpdateOnlyQSO() error {
 		log.Printf("%+v", err)
 		return err
 	}
+	defer closeNamedStmt(q)
 
 	_, err = q.Exec(qso)
 	if err != nil {
@@ -418,6 +431,7 @@ func (qso *QSO) Delete() error {
 		log.Printf("%+v", err)
 		return err
 	}
+	defer closeNamedStmt(q)
 
 	_, err = q.Exec(qso)
 	if err != nil {
@@ -468,6 +482,7 @@ func Get(ID int64) (*QSO, error) {
 		log.Printf("%+v", err)
 		return nil, err
 	}
+	defer closeNamedStmt(q)
 
 	params := map[string]interface{}{
 		"id": ID,
@@ -539,6 +554,7 @@ func Search(criteria QSO, limit int) ([]QSO, error) {
 		log.Printf("%+v", err)
 		return []QSO{}, err
 	}
+	defer closeNamedStmt(q)
 
 	var qsos []QSO
 	err = q.Select(&qsos, params)
@@ -588,6 +604,7 @@ func History(days, limit int) ([]QSO, error) {
 		log.Printf("%+v", err)
 		return []QSO{}, err
 	}
+	defer closeNamedStmt(q)
 
 	var qsos []QSO
 	err = q.Select(&qsos, params)
@@ -632,6 +649,7 @@ func FindQSLsToSend(service QSLService, delay int) ([]QSO, error) {
 		log.Printf("%+v", err)
 		return []QSO{}, err
 	}
+	defer closeNamedStmt(q)
 
 	var qsos []QSO
 	err = q.Select(&qsos, params)
@@ -666,6 +684,7 @@ func UpdateQSL(qsos []QSO, service QSLService, sent QSLSent) error {
 		log.Printf("%+v", err)
 		return err
 	}
+	defer closeNamedStmt(q)
 
 	for _, qso := range qsos {
 		_, err = q.Exec(qso)

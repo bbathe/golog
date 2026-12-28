@@ -173,7 +173,9 @@ func GoLogWindow() error {
 					declarative.Action{
 						Text: "E&xit",
 						OnTriggered: func() {
-							mainWin.Close()
+							if err := mainWin.Close(); err != nil {
+								log.Printf("%+v", err)
+							}
 						},
 					},
 				},

@@ -64,7 +64,7 @@ var (
 	handlers []SpotChangeEventHandler
 )
 
-// allow callers to register to recieve event after any spot changes occur
+// allow callers to register to receive event after any spot changes occur
 type SpotChangeEventHandler func()
 
 func Attach(handler SpotChangeEventHandler) int {
@@ -122,6 +122,11 @@ func Add(timestamp, call, frequency, comments, spotter string) error {
 		log.Printf("%+v", err)
 		return err
 	}
+	defer func() {
+		if cerr := spotInsert.Close(); cerr != nil {
+			log.Printf("%+v", cerr)
+		}
+	}()
 
 	_, err = spotInsert.Exec(spot)
 	if err != nil {
@@ -152,6 +157,11 @@ func NewSpots(lastID int64) ([]Spot, error) {
 		log.Printf("%+v", err)
 		return []Spot{}, err
 	}
+	defer func() {
+		if cerr := q.Close(); cerr != nil {
+			log.Printf("%+v", cerr)
+		}
+	}()
 
 	var spots []Spot
 	err = q.Select(&spots, params)

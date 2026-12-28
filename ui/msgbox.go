@@ -1,23 +1,31 @@
 package ui
 
 import (
+	"log"
+
 	"github.com/tailscale/walk"
+	"github.com/tailscale/win"
 )
+
+func showTaskDialog(p walk.Form, content string, icon walk.TaskDialogSystemIcon) {
+	_, err := walk.NewTaskDialog().Show(walk.TaskDialogOpts{
+		Owner:         p,
+		Title:         appName,
+		Content:       content,
+		IconSystem:    icon,
+		CommonButtons: win.TDCBF_OK_BUTTON,
+	})
+	if err != nil {
+		log.Printf("%+v", err)
+	}
+}
 
 // MsgError displays dialog to user with error details
 func MsgError(p walk.Form, err error) {
-	if p == nil {
-		walk.MsgBox(nil, appName, err.Error(), walk.MsgBoxIconError|walk.MsgBoxServiceNotification)
-	} else {
-		walk.MsgBox(p, appName, err.Error(), walk.MsgBoxIconError)
-	}
+	showTaskDialog(p, err.Error(), walk.TaskDialogSystemIconError)
 }
 
 // MsgInformation displays dialog to user with non-error information
 func MsgInformation(p walk.Form, info string) {
-	if p == nil {
-		walk.MsgBox(nil, appName, info, walk.MsgBoxIconInformation|walk.MsgBoxServiceNotification)
-	} else {
-		walk.MsgBox(p, appName, info, walk.MsgBoxIconInformation)
-	}
+	showTaskDialog(p, info, walk.TaskDialogSystemIconInformation)
 }

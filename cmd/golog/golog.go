@@ -42,7 +42,11 @@ func main() {
 		ui.MsgError(nil, err)
 		log.Fatalf("%+v", err)
 	}
-	defer f.Close()
+	defer func() {
+		if cerr := f.Close(); cerr != nil {
+			log.Printf("%+v", cerr)
+		}
+	}()
 	log.SetOutput(f)
 
 	// read config

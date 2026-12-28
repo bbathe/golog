@@ -17,7 +17,7 @@ func runOnUI(fn func()) {
 	if mw == nil || mw.Handle() == 0 {
 		return
 	}
-	mw.Synchronize(fn)
+	walk.App().Synchronize(fn)
 }
 
 // drawCellStyles paints the tableview cells how we want
@@ -55,7 +55,7 @@ func drawCellStyles(tv *walk.TableView, style *walk.CellStyle, sb walk.SorterBas
 			return
 		}
 
-		// draw a seperator at left edge of column
+		// draw a separator at left edge of column
 		brush, err = walk.NewSolidColorBrush(walk.RGB(190, 190, 190))
 		if err != nil {
 			MsgError(nil, err)
@@ -121,7 +121,7 @@ func drawCellStyles(tv *walk.TableView, style *walk.CellStyle, sb walk.SorterBas
 func launchQRZPage(call string) error {
 	u := "https://www.qrz.com"
 	if call != "" {
-		u += "/db/" + strings.Replace(call, "%", "", -1)
+		u += "/db/" + strings.ReplaceAll(call, "%", "")
 	}
 
 	err := exec.Command(runDll32, "url.dll,FileProtocolHandler", u).Start()

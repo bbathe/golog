@@ -1,9 +1,15 @@
 version: "2"
 linters:
-  default: none
+  default: standard
   enable:
+    - bodyclose
+    - errorlint
     - gocyclo
+    - misspell
     - nakedret
+    - nilerr
+    - rowserrcheck
+    - sqlclosecheck
   settings:
     gocyclo:
       min-complexity: 30

@@ -82,7 +82,11 @@ func NewQSODb() error {
 		log.Printf("%+v", err)
 		return err
 	}
-	d.Close()
+	err = d.Close()
+	if err != nil {
+		log.Printf("%+v", err)
+		return err
+	}
 
 	// open new database
 	err = OpenQSODb()

@@ -175,7 +175,11 @@ func ReadFromFile(fname string, qsllotw, qslqrz, qslclublog qso.QSLSent) ([]qso.
 		log.Printf("%+v", err)
 		return nil, err
 	}
-	defer file.Close()
+	defer func() {
+		if cerr := file.Close(); cerr != nil {
+			log.Printf("%+v", cerr)
+		}
+	}()
 
 	// we split on words, reconstruct the record and process record-by-record
 	// this is to handle multiline records, etc.
@@ -290,15 +294,21 @@ func QSOToADIFRecord(qso qso.QSO) (string, error) {
 }
 
 // WriteToFile creates an ADIF file with all qsos
-func WriteToFile(qsos []qso.QSO, fname string) error {
+func WriteToFile(qsos []qso.QSO, fname string) (err error) {
 	// create file
 	f, err := os.Create(fname)
 	if err != nil {
 		log.Printf("%+v", err)
 		return err
 	}
-	defer f.Close()
-
+	defer func() {
+		if cerr := f.Close(); cerr != nil {
+			log.Printf("%+v", cerr)
+			if err == nil {
+				err = cerr
+			}
+		}
+	}()
 	w := bufio.NewWriter(f)
 
 	// minimal header
@@ -311,7 +321,8 @@ func WriteToFile(qsos []qso.QSO, fname string) error {
 	// adif records
 	for _, qso := range qsos {
 		// qso to adif record
-		s, err := QSOToADIFRecord(qso)
+		var s string
+		s, err = QSOToADIFRecord(qso)
 		if err != nil {
 			log.Printf("%+v", err)
 			return err

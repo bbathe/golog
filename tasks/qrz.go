@@ -114,7 +114,11 @@ func uploadQSOsToQRZ(qsos []qso.QSO) error {
 			log.Printf("%+v", err)
 			return err
 		}
-		defer resp.Body.Close()
+		defer func() {
+			if cerr := resp.Body.Close(); cerr != nil {
+				log.Printf("%+v", cerr)
+			}
+		}()
 
 		// get response body
 		respBody, err := io.ReadAll(resp.Body)
