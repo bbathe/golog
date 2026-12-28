@@ -1,7 +1,7 @@
 package ui
 
 import (
-	"github.com/lxn/walk"
+	"github.com/tailscale/walk"
 )
 
 // OpenFilePicker presents the open file dialog for the user to choose a file

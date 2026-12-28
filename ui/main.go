@@ -14,9 +14,9 @@ import (
 	"github.com/bbathe/golog/config"
 
 	"github.com/bbathe/golog/models/qso"
-	"github.com/lxn/walk"
-	"github.com/lxn/walk/declarative"
-	"github.com/lxn/win"
+	"github.com/tailscale/walk"
+	"github.com/tailscale/walk/declarative"
+	"github.com/tailscale/win"
 )
 
 var (
@@ -33,6 +33,10 @@ var (
 
 func init() {
 	var err error
+
+	if _, err = walk.InitApp(); err != nil {
+		log.Fatalf("%+v", err)
+	}
 
 	// load app icon
 	appIcon, err = walk.Resources.Icon("2")
@@ -710,7 +714,7 @@ func GoLogWindow() error {
 	mainWin.SetVisible(true)
 
 	// start message loop
-	mainWin.Run()
+	walk.App().Run()
 
 	return nil
 }

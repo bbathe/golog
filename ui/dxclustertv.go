@@ -9,8 +9,8 @@ import (
 
 	"github.com/bbathe/golog/models/qso"
 	"github.com/bbathe/golog/models/spot"
-	"github.com/lxn/walk"
-	"github.com/lxn/walk/declarative"
+	"github.com/tailscale/walk"
+	"github.com/tailscale/walk/declarative"
 )
 
 var (

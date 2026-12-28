@@ -9,8 +9,8 @@ import (
 	"github.com/bbathe/golog/config"
 
 	"github.com/bbathe/golog/models/qso"
-	"github.com/lxn/walk"
-	"github.com/lxn/walk/declarative"
+	"github.com/tailscale/walk"
+	"github.com/tailscale/walk/declarative"
 )
 
 // QSOModel is used to display QSOs in the main windows TableView

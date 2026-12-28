@@ -5,9 +5,9 @@ import (
 
 	"github.com/bbathe/golog/adif"
 	"github.com/bbathe/golog/models/qso"
-	"github.com/lxn/walk"
+	"github.com/tailscale/walk"
 
-	"github.com/lxn/walk/declarative"
+	"github.com/tailscale/walk/declarative"
 )
 
 // importADIF drives the user thru importing QSOs from an ADIF file

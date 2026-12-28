@@ -6,7 +6,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/lxn/walk"
+	"github.com/tailscale/walk"
 	"gopkg.in/yaml.v2"
 )
 

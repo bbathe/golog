@@ -8,9 +8,9 @@ import (
 
 	"github.com/bbathe/golog/config"
 	"github.com/bbathe/golog/db"
-	"github.com/lxn/walk"
+	"github.com/tailscale/walk"
 
-	"github.com/lxn/walk/declarative"
+	"github.com/tailscale/walk/declarative"
 )
 
 var (
@@ -115,7 +115,7 @@ func OptionsWindow(parent *walk.MainWindow) error {
 		configWin.SetVisible(true)
 
 		// start message loop
-		configWin.Run()
+		walk.App().Run()
 	} else {
 		var configDlg *walk.Dialog
 

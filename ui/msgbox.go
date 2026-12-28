@@ -1,7 +1,7 @@
 package ui
 
 import (
-	"github.com/lxn/walk"
+	"github.com/tailscale/walk"
 )
 
 // MsgError displays dialog to user with error details

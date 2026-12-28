@@ -7,8 +7,8 @@ import (
 	"github.com/bbathe/golog/tasks"
 	"github.com/bbathe/golog/util"
 
-	"github.com/lxn/walk"
-	"github.com/lxn/walk/declarative"
+	"github.com/tailscale/walk"
+	"github.com/tailscale/walk/declarative"
 )
 
 var (
