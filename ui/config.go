@@ -435,6 +435,10 @@ func tabConfigGeneral() declarative.TabPage {
 				},
 			},
 			declarative.HSpacer{},
+			// Keep the page as tall as the tab control. Hidden pages drop out
+			// of the size calculation, so a short page would otherwise shrink
+			// the tab control and lift OK and Cancel off the bottom.
+			declarative.VSpacer{},
 		},
 	}
 }
@@ -788,6 +792,7 @@ func tabConfigLogbookServices() declarative.TabPage {
 				},
 			},
 			declarative.HSpacer{},
+			declarative.VSpacer{},
 		},
 	}
 }
@@ -876,6 +881,7 @@ func tabConfigDXClusters() declarative.TabPage {
 				},
 			},
 			declarative.HSpacer{},
+			declarative.VSpacer{},
 		},
 	}
 }
