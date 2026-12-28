@@ -729,6 +729,9 @@ func updateConfig() {
 	if err != nil {
 		MsgError(mainWin, err)
 		log.Printf("%+v", err)
+		go func() {
+			tasks.Start()
+		}()
 		return
 	}
 
@@ -737,6 +740,9 @@ func updateConfig() {
 	if err != nil {
 		MsgError(mainWin, err)
 		log.Printf("%+v", err)
+		go func() {
+			tasks.Start()
+		}()
 		return
 	}
 

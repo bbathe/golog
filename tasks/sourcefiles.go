@@ -35,16 +35,17 @@ func SourceFiles() error {
 			log.Printf("%+v", err)
 			return err
 		}
-		defer func() {
+		closeSourceFile := func() {
 			if cerr := f.Close(); cerr != nil {
 				log.Printf("%+v", cerr)
 			}
-		}()
+		}
 
 		// get to last location
 		_, err = f.Seek(wf.Offset, 0)
 		if err != nil {
 			log.Printf("%+v", err)
+			closeSourceFile()
 			return err
 		}
 
@@ -60,6 +61,7 @@ func SourceFiles() error {
 					break
 				} else {
 					log.Printf("%+v", err)
+					closeSourceFile()
 					return err
 				}
 			} else {
@@ -73,6 +75,7 @@ func SourceFiles() error {
 					qso, err := adif.QSOFromADIFRecord(record)
 					if err != nil {
 						log.Printf("%+v", err)
+						closeSourceFile()
 						return err
 					}
 
@@ -85,6 +88,7 @@ func SourceFiles() error {
 					err = qso.Add()
 					if err != nil {
 						log.Printf("%+v", err)
+						closeSourceFile()
 						return err
 					}
 
@@ -100,6 +104,7 @@ func SourceFiles() error {
 
 		// anything processed?
 		if nprocessed == 0 {
+			closeSourceFile()
 			continue
 		}
 
@@ -110,8 +115,11 @@ func SourceFiles() error {
 		err = config.Write()
 		if err != nil {
 			log.Printf("%+v", err)
+			closeSourceFile()
 			return err
 		}
+
+		closeSourceFile()
 	}
 
 	return nil

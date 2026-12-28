@@ -33,7 +33,6 @@ func drawCellStyles(tv *walk.TableView, style *walk.CellStyle, sb walk.SorterBas
 		// brush for cell background
 		brush, err := walk.NewSolidColorBrush(walk.RGB(200, 200, 200))
 		if err != nil {
-			MsgError(nil, err)
 			log.Printf("%+v", err)
 			return
 		}
@@ -50,7 +49,6 @@ func drawCellStyles(tv *walk.TableView, style *walk.CellStyle, sb walk.SorterBas
 
 		err = canvas.FillRectanglePixels(brush, b)
 		if err != nil {
-			MsgError(nil, err)
 			log.Printf("%+v", err)
 			return
 		}
@@ -58,7 +56,6 @@ func drawCellStyles(tv *walk.TableView, style *walk.CellStyle, sb walk.SorterBas
 		// draw a separator at left edge of column
 		brush, err = walk.NewSolidColorBrush(walk.RGB(190, 190, 190))
 		if err != nil {
-			MsgError(nil, err)
 			log.Printf("%+v", err)
 			return
 		}
@@ -73,7 +70,6 @@ func drawCellStyles(tv *walk.TableView, style *walk.CellStyle, sb walk.SorterBas
 
 		err = canvas.FillRectanglePixels(brush, b)
 		if err != nil {
-			MsgError(nil, err)
 			log.Printf("%+v", err)
 			return
 		}
@@ -82,7 +78,6 @@ func drawCellStyles(tv *walk.TableView, style *walk.CellStyle, sb walk.SorterBas
 		f := tv.Font()
 		font, err := walk.NewFont(f.Family(), f.PointSize(), walk.FontBold)
 		if err != nil {
-			MsgError(nil, err)
 			log.Printf("%+v", err)
 			return
 		}
@@ -96,7 +91,6 @@ func drawCellStyles(tv *walk.TableView, style *walk.CellStyle, sb walk.SorterBas
 
 		err = canvas.DrawTextPixels(cols.At(col).Title(), font, 0, b, walk.TextLeft)
 		if err != nil {
-			MsgError(nil, err)
 			log.Printf("%+v", err)
 			return
 		}
@@ -109,7 +103,6 @@ func drawCellStyles(tv *walk.TableView, style *walk.CellStyle, sb walk.SorterBas
 			}
 			err = canvas.DrawTextPixels(c, font, 0, b, walk.TextRight)
 			if err != nil {
-				MsgError(nil, err)
 				log.Printf("%+v", err)
 				return
 			}
