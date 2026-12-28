@@ -213,7 +213,11 @@ func GoLogWindow() error {
 		},
 		Children: []declarative.Widget{
 			declarative.Composite{
-				Layout: declarative.HBox{MarginsZero: true, Alignment: declarative.AlignHNearVNear},
+				Layout: declarative.HBox{
+					Margins:     declarative.Margins{Top: 6},
+					MarginsZero: true,
+					Alignment:   declarative.AlignHNearVNear,
+				},
 				Children: []declarative.Widget{
 					declarative.Composite{
 						Layout: declarative.VBox{},
@@ -672,24 +676,6 @@ func GoLogWindow() error {
 		MsgError(nil, err)
 		log.Printf("%+v", err)
 		return err
-	}
-
-	// icon buttons are taller than the edits, which lifts and clips the Date, Time, and Callsign labels
-	for _, pair := range []struct {
-		btn  *walk.PushButton
-		edit *walk.LineEdit
-	}{
-		{pbCurrentDate, leDate},
-		{pbCurrentTime, leTime},
-		{pbQRZ, leCall},
-	} {
-		size := walk.Size{Width: 30, Height: pair.edit.Height()}
-		err = pair.btn.SetMinMaxSize(size, size)
-		if err != nil {
-			MsgError(nil, err)
-			log.Printf("%+v", err)
-			return err
-		}
 	}
 
 	// save windows position in config during window close
