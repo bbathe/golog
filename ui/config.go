@@ -28,6 +28,10 @@ var (
 		Family:    "MS Shell Dlg 2",
 		PointSize: 10,
 	}
+
+	// Tab pages default to the window color. The dialog and the main window
+	// use the button-face color.
+	optionsTabBackground = declarative.SystemColorBrush{Color: walk.SysColorBtnFace}
 )
 
 func persistConfigChanges() error {
@@ -123,6 +127,8 @@ func OptionsWindow(parent *walk.MainWindow) error {
 		// set common parent for all pop-ups, etc.
 		configForm = configWin.Form()
 
+		keepHiddenTabPageSize(configWin)
+
 		// make visible
 		configWin.SetVisible(true)
 
@@ -197,11 +203,46 @@ func OptionsWindow(parent *walk.MainWindow) error {
 		// set common parent for all pop-ups, etc.
 		configForm = configDlg.Form()
 
+		keepHiddenTabPageSize(configDlg)
+
 		// start message loop
 		runDialog(configDlg, parent)
 	}
 
 	return nil
+}
+
+// keepHiddenTabPageSize makes hidden tab pages keep their layout size.
+// Walk hides every page except the current one, and layout skips invisible
+// controls, so the dialog would otherwise open at the current page height
+// and grow when a taller page is selected.
+func keepHiddenTabPageSize(w walk.Window) {
+	if widget, ok := w.(walk.Widget); ok {
+		if err := widget.SetAlwaysConsumeSpace(true); err != nil {
+			log.Printf("%+v", err)
+			return
+		}
+	}
+
+	if tw, ok := w.(*walk.TabWidget); ok {
+		pages := tw.Pages()
+		for i := 0; i < pages.Len(); i++ {
+			keepHiddenTabPageSize(pages.At(i))
+		}
+		return
+	}
+
+	c, ok := w.(walk.Container)
+	if !ok {
+		return
+	}
+	children := c.Children()
+	if children == nil {
+		return
+	}
+	for i := 0; i < children.Len(); i++ {
+		keepHiddenTabPageSize(children.At(i))
+	}
 }
 
 func tabConfigGeneral() declarative.TabPage {
@@ -213,9 +254,10 @@ func tabConfigGeneral() declarative.TabPage {
 	var leBackupDirectory *walk.LineEdit
 
 	return declarative.TabPage{
-		Title:  "General",
-		Font:   optionsTabFont,
-		Layout: declarative.VBox{Alignment: declarative.AlignHNearVNear},
+		Title:      "General",
+		Font:       optionsTabFont,
+		Background: optionsTabBackground,
+		Layout:     declarative.VBox{Alignment: declarative.AlignHNearVNear},
 		Children: []declarative.Widget{
 			declarative.Composite{
 				Layout: declarative.VBox{},
@@ -435,9 +477,7 @@ func tabConfigGeneral() declarative.TabPage {
 				},
 			},
 			declarative.HSpacer{},
-			// Keep the page as tall as the tab control. Hidden pages drop out
-			// of the size calculation, so a short page would otherwise shrink
-			// the tab control and lift OK and Cancel off the bottom.
+			// Fill the page so OK and Cancel stay at the bottom.
 			declarative.VSpacer{},
 		},
 	}
@@ -471,9 +511,10 @@ func tabConfigSourceFiles() declarative.TabPage {
 	model := NewSourceFileModel()
 
 	return declarative.TabPage{
-		Title:  "Source Files",
-		Font:   optionsTabFont,
-		Layout: declarative.VBox{Alignment: declarative.AlignHNearVNear},
+		Title:      "Source Files",
+		Font:       optionsTabFont,
+		Background: optionsTabBackground,
+		Layout:     declarative.VBox{Alignment: declarative.AlignHNearVNear},
 		Children: []declarative.Widget{
 			declarative.Composite{
 				Layout: declarative.VBox{},
@@ -584,9 +625,10 @@ func tabConfigLogbookServices() declarative.TabPage {
 	var leQRZAPIKey *walk.LineEdit
 
 	return declarative.TabPage{
-		Title:  "Logbook Services",
-		Font:   optionsTabFont,
-		Layout: declarative.VBox{Alignment: declarative.AlignHNearVNear},
+		Title:      "Logbook Services",
+		Font:       optionsTabFont,
+		Background: optionsTabBackground,
+		Layout:     declarative.VBox{Alignment: declarative.AlignHNearVNear},
 		Children: []declarative.Widget{
 			declarative.Composite{
 				Layout: declarative.VBox{},
@@ -804,9 +846,10 @@ func tabConfigDXClusters() declarative.TabPage {
 	var leHAPassword *walk.LineEdit
 
 	return declarative.TabPage{
-		Title:  "DX Clusters",
-		Font:   optionsTabFont,
-		Layout: declarative.VBox{Alignment: declarative.AlignHNearVNear},
+		Title:      "DX Clusters",
+		Font:       optionsTabFont,
+		Background: optionsTabBackground,
+		Layout:     declarative.VBox{Alignment: declarative.AlignHNearVNear},
 		Children: []declarative.Widget{
 			declarative.Composite{
 				Layout: declarative.VBox{},
@@ -1081,9 +1124,10 @@ func tabConfigLookups() declarative.TabPage {
 	modelModes = NewModeLookupModel()
 
 	return declarative.TabPage{
-		Title:  "Lookups",
-		Font:   optionsTabFont,
-		Layout: declarative.VBox{Alignment: declarative.AlignHNearVNear},
+		Title:      "Lookups",
+		Font:       optionsTabFont,
+		Background: optionsTabBackground,
+		Layout:     declarative.VBox{Alignment: declarative.AlignHNearVNear},
 		Children: []declarative.Widget{
 			declarative.Composite{
 				Layout: declarative.VBox{},
