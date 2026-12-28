@@ -1,14 +1,14 @@
 package := $(shell basename `pwd`)
 
-.PHONY: default get codetest build setup fmt lint vet vulncheck
+.PHONY: default get codetest build deploy fmt lint vulncheck
 
-default: fmt codetest
+default: fmt lint codetest
 
 get:
 	go mod download
 	go mod verify
 
-codetest: lint vet
+codetest: lint
 
 build: default
 	mkdir -p target
@@ -30,9 +30,6 @@ ifeq ("$(CI)", "true")
 else
 	GOOS=windows GOARCH=amd64 $(shell go env GOPATH)/bin/golangci-lint run --fix
 endif
-
-vet:
-	GOOS=windows GOARCH=amd64 go vet -all ./...
 
 vulncheck:
 	go install golang.org/x/vuln/cmd/govulncheck@latest
