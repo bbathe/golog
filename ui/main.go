@@ -506,10 +506,10 @@ func GoLogWindow() error {
 						Text:        "New",
 						ToolTipText: "start new QSO",
 						MaxSize: declarative.Size{
-							Width: 50,
+							Width: 70,
 						},
 						MinSize: declarative.Size{
-							Width: 50,
+							Width: 70,
 						},
 						OnClicked: func() {
 							n := time.Now().UTC()
@@ -531,10 +531,10 @@ func GoLogWindow() error {
 						Text:        "Add",
 						ToolTipText: "add QSO to log",
 						MaxSize: declarative.Size{
-							Width: 50,
+							Width: 70,
 						},
 						MinSize: declarative.Size{
-							Width: 50,
+							Width: 70,
 						},
 						OnClicked: func() {
 							// log under current station callsign
@@ -563,10 +563,10 @@ func GoLogWindow() error {
 						Text:        "Update",
 						ToolTipText: "update QSO in log",
 						MaxSize: declarative.Size{
-							Width: 60,
+							Width: 70,
 						},
 						MinSize: declarative.Size{
-							Width: 60,
+							Width: 70,
 						},
 						OnClicked: func() {
 							err := selectedQSO.UpdateOnlyQSO()
@@ -592,10 +592,10 @@ func GoLogWindow() error {
 						Text:        "Delete",
 						ToolTipText: "delete QSO from log",
 						MaxSize: declarative.Size{
-							Width: 50,
+							Width: 70,
 						},
 						MinSize: declarative.Size{
-							Width: 50,
+							Width: 70,
 						},
 						OnClicked: func() {
 							err := selectedQSO.Delete()
@@ -621,10 +621,10 @@ func GoLogWindow() error {
 						Text:        "Search",
 						ToolTipText: "search for QSOs from log",
 						MaxSize: declarative.Size{
-							Width: 50,
+							Width: 70,
 						},
 						MinSize: declarative.Size{
-							Width: 50,
+							Width: 70,
 						},
 						OnClicked: func() {
 							qsomodel.Search(
@@ -657,10 +657,10 @@ func GoLogWindow() error {
 						Text:        "Cancel",
 						ToolTipText: "cancel QSO add/changes and clear search",
 						MaxSize: declarative.Size{
-							Width: 50,
+							Width: 70,
 						},
 						MinSize: declarative.Size{
-							Width: 50,
+							Width: 70,
 						},
 						OnClicked: func() {
 							// refresh
