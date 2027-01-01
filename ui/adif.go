@@ -44,9 +44,6 @@ func importADIF(parent walk.Form) error {
 							declarative.LineEdit{
 								AssignTo: &leADIFFile,
 								ReadOnly: true,
-								OnTextChanged: func() {
-									newConfig.QSODatabase.Location = leADIFFile.Text()
-								},
 							},
 							declarative.PushButton{
 								Text:           "\u2026",

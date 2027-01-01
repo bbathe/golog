@@ -206,7 +206,7 @@ func (qso *QSO) Validate(checkID bool) error {
 	missingField := "required field missing %s"
 
 	if checkID && qso.ID == 0 {
-		err := fmt.Errorf(missingField, "ID")
+		err := fmt.Errorf("select a QSO in the log first")
 		log.Printf("%+v", err)
 		return err
 	}
@@ -215,8 +215,18 @@ func (qso *QSO) Validate(checkID bool) error {
 		log.Printf("%+v", err)
 		return err
 	}
+	if _, err := time.Parse("2006-01-02", qso.Date); err != nil {
+		err = fmt.Errorf("date must be UTC in YYYY-MM-DD format")
+		log.Printf("%+v", err)
+		return err
+	}
 	if qso.Time == "" {
 		err := fmt.Errorf(missingField, "Time")
+		log.Printf("%+v", err)
+		return err
+	}
+	if _, err := time.Parse("15:04", qso.Time); err != nil {
+		err = fmt.Errorf("time must be UTC in HH:MM format")
 		log.Printf("%+v", err)
 		return err
 	}
@@ -277,8 +287,19 @@ func (qso *QSO) Add() error {
 	}
 	defer closeNamedStmt(qsoInsert)
 
-	_, err = qsoInsert.Exec(qso)
+	result, err := qsoInsert.Exec(qso)
 	if err != nil {
+		log.Printf("%+v", err)
+		return err
+	}
+
+	n, err := result.RowsAffected()
+	if err != nil {
+		log.Printf("%+v", err)
+		return err
+	}
+	if n == 0 {
+		err = fmt.Errorf("this QSO is already in the log")
 		log.Printf("%+v", err)
 		return err
 	}

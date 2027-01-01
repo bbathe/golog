@@ -1223,13 +1223,15 @@ func tabConfigLookups() declarative.TabPage {
 										return
 									}
 
-									if fname != nil {
-										err = leTQSLConfigXMLLocation.SetText(*fname)
-										if err != nil {
-											MsgError(configForm, err)
-											log.Printf("%+v", err)
-											return
-										}
+									if fname == nil {
+										return
+									}
+
+									err = leTQSLConfigXMLLocation.SetText(*fname)
+									if err != nil {
+										MsgError(configForm, err)
+										log.Printf("%+v", err)
+										return
 									}
 
 									l, err := config.ReadLookupsFromTQSL(*fname)

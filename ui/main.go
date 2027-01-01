@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -512,14 +513,7 @@ func GoLogWindow() error {
 							Width: 70,
 						},
 						OnClicked: func() {
-							n := time.Now().UTC()
-							*selectedQSO = qso.QSO{
-								Date: n.Format("2006-01-02"),
-								Time: n.Format("15:04"),
-							}
-
-							// refresh
-							err := bndSelectedQSO.Reset()
+							err := startNewQSO()
 							if err != nil {
 								MsgError(mainWin, err)
 								log.Printf("%+v", err)
@@ -547,9 +541,7 @@ func GoLogWindow() error {
 								return
 							}
 
-							// refresh
-							*selectedQSO = qso.QSO{}
-							err = bndSelectedQSO.Reset()
+							err = startNewQSO()
 							if err != nil {
 								MsgError(mainWin, err)
 								log.Printf("%+v", err)
@@ -598,6 +590,21 @@ func GoLogWindow() error {
 							Width: 70,
 						},
 						OnClicked: func() {
+							if selectedQSO.ID == 0 {
+								err := fmt.Errorf("select a QSO in the log first")
+								MsgError(mainWin, err)
+								log.Printf("%+v", err)
+								return
+							}
+
+							if !MsgYesNo(
+								mainWin,
+								"Delete this QSO?",
+								fmt.Sprintf("%s on %s at %s UTC", selectedQSO.Call, selectedQSO.Date, selectedQSO.Time),
+							) {
+								return
+							}
+
 							err := selectedQSO.Delete()
 							if err != nil {
 								MsgError(mainWin, err)
@@ -746,6 +753,16 @@ func GoLogWindow() error {
 	walk.App().Run()
 
 	return nil
+}
+
+func startNewQSO() error {
+	n := time.Now().UTC()
+	*selectedQSO = qso.QSO{
+		Date: n.Format("2006-01-02"),
+		Time: n.Format("15:04"),
+	}
+
+	return bndSelectedQSO.Reset()
 }
 
 func updateConfig() {
