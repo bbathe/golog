@@ -222,7 +222,7 @@ func GoLogWindow() error {
 		Children: []declarative.Widget{
 			declarative.Composite{
 				Layout: declarative.HBox{
-					Margins:     declarative.Margins{Top: 6},
+					Margins:     declarative.Margins{Top: 1},
 					MarginsZero: true,
 					Alignment:   declarative.AlignHNearVNear,
 				},
