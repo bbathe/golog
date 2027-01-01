@@ -36,8 +36,8 @@ bands:
   freqhigh: 250000
   visible: false
 - band: 2.5mm
-  freqlow: 119980
-  freqhigh: 120020
+  freqlow: 122250
+  freqhigh: 123000
   visible: false
 - band: 20m
   freqlow: 14000
@@ -54,7 +54,7 @@ bands:
 - band: 2m
   freqlow: 144
   freqhigh: 148
-  visible: false
+  visible: true
 - band: 2mm
   freqlow: 142000
   freqhigh: 149000
@@ -86,7 +86,7 @@ bands:
 - band: 60m
   freqlow: 5250
   freqhigh: 5450
-  visible: false
+  visible: true
 - band: 630m
   freqlow: 472
   freqhigh: 479
@@ -110,7 +110,7 @@ bands:
 - band: 80m
   freqlow: 3500
   freqhigh: 4000
-  visible: false
+  visible: true
 - band: 9cm
   freqlow: 3300
   freqhigh: 3500
@@ -119,448 +119,461 @@ bands:
   freqlow: 300000
   freqhigh: 2000000000
   visible: false
+- band: 8m
+  freqlow: 40
+  freqhigh: 41
+  visible: true
 modes:
 - mode: AM
   submode: ""
-  visible: true
+  visible: false
+- mode: TOR
+  submode: AMTORFEC
+  visible: false
 - mode: ARDOP
   submode: ""
-  visible: true
+  visible: false
+- mode: RTTY
+  submode: ASCI
+  visible: false
 - mode: ATV
   submode: ""
-  visible: true
+  visible: false
+- mode: PSK
+  submode: BPSK125
+  visible: false
+- mode: PSK
+  submode: BPSK31
+  visible: false
+- mode: PSK
+  submode: BPSK63
+  visible: false
 - mode: C4FM
   submode: ""
-  visible: true
+  visible: false
+- mode: CHIP
+  submode: ""
+  visible: false
 - mode: CHIP
   submode: CHIP128
-  visible: true
+  visible: false
 - mode: CHIP
   submode: CHIP64
-  visible: true
-- mode: CHIP
-  submode: ""
-  visible: true
+  visible: false
 - mode: CLO
   submode: ""
-  visible: true
+  visible: false
 - mode: CONTESTI
   submode: ""
-  visible: true
-- mode: CW
-  submode: PCW
-  visible: true
+  visible: false
 - mode: CW
   submode: ""
-  visible: true
+  visible: false
 - mode: DIGITALVOICE
   submode: ""
-  visible: true
+  visible: false
+- mode: DOMINO
+  submode: ""
+  visible: false
 - mode: DOMINO
   submode: DOMINOEX
-  visible: true
+  visible: false
 - mode: DOMINO
   submode: DOMINOF
-  visible: true
-- mode: DOMINO
-  submode: ""
-  visible: true
+  visible: false
 - mode: DSTAR
   submode: ""
-  visible: true
+  visible: false
 - mode: FAX
   submode: ""
-  visible: true
+  visible: false
 - mode: FM
-  submode: ""
-  visible: true
-- mode: FSK441
-  submode: ""
-  visible: true
-- mode: FT8
   submode: ""
   visible: true
 - mode: HELL
   submode: FMHELL
-  visible: true
+  visible: false
+- mode: PSK
+  submode: FSK31
+  visible: false
+- mode: FSK441
+  submode: ""
+  visible: false
 - mode: HELL
   submode: FSKHELL
-  visible: true
-- mode: HELL
-  submode: HELL80
-  visible: true
-- mode: HELL
-  submode: HFSK
-  visible: true
-- mode: HELL
-  submode: PSKHELL
-  visible: true
-- mode: HELL
-  submode: ""
-  visible: true
-- mode: ISCAT
-  submode: ISCAT-A
-  visible: true
-- mode: ISCAT
-  submode: ISCAT-B
-  visible: true
-- mode: ISCAT
-  submode: ""
-  visible: true
-- mode: JT4
-  submode: JT4A
-  visible: true
-- mode: JT4
-  submode: JT4B
-  visible: true
-- mode: JT4
-  submode: JT4C
-  visible: true
-- mode: JT4
-  submode: JT4D
-  visible: true
-- mode: JT4
-  submode: JT4E
-  visible: true
-- mode: JT4
-  submode: JT4F
-  visible: true
-- mode: JT4
-  submode: JT4G
-  visible: true
-- mode: JT4
-  submode: ""
-  visible: true
-- mode: JT65
-  submode: JT65A
-  visible: true
-- mode: JT65
-  submode: JT65B
-  visible: true
-- mode: JT65
-  submode: JT65B2
-  visible: true
-- mode: JT65
-  submode: JT65C
-  visible: true
-- mode: JT65
-  submode: JT65C2
-  visible: true
-- mode: JT65
-  submode: ""
-  visible: true
-- mode: JT6M
-  submode: ""
-  visible: true
-- mode: JT9
-  submode: JT9-1
-  visible: true
-- mode: JT9
-  submode: JT9-10
-  visible: true
-- mode: JT9
-  submode: JT9-2
-  visible: true
-- mode: JT9
-  submode: JT9-30
-  visible: true
-- mode: JT9
-  submode: JT9-5
-  visible: true
-- mode: JT9
-  submode: JT9A
-  visible: true
-- mode: JT9
-  submode: JT9B
-  visible: true
-- mode: JT9
-  submode: JT9C
-  visible: true
-- mode: JT9
-  submode: JT9D
-  visible: true
-- mode: JT9
-  submode: JT9E
-  visible: true
-- mode: JT9
-  submode: JT9E FAST
-  visible: true
-- mode: JT9
-  submode: JT9F
-  visible: true
-- mode: JT9
-  submode: JT9F FAST
-  visible: true
-- mode: JT9
-  submode: JT9G
-  visible: true
-- mode: JT9
-  submode: JT9G FAST
-  visible: true
-- mode: JT9
-  submode: JT9H
-  visible: true
-- mode: JT9
-  submode: JT9H FAST
-  visible: true
-- mode: JT9
-  submode: ""
-  visible: true
+  visible: false
 - mode: MFSK
   submode: FSQCALL
+  visible: false
+- mode: FT2
+  submode: ""
   visible: true
 - mode: MFSK
   submode: FT4
   visible: true
+- mode: FT8
+  submode: ""
+  visible: true
+- mode: TOR
+  submode: GTOR
+  visible: false
+- mode: HELL
+  submode: ""
+  visible: false
+- mode: HELL
+  submode: HELL80
+  visible: false
+- mode: HELL
+  submode: HFSK
+  visible: false
+- mode: ISCAT
+  submode: ""
+  visible: false
+- mode: ISCAT
+  submode: ISCAT-A
+  visible: false
+- mode: ISCAT
+  submode: ISCAT-B
+  visible: false
 - mode: MFSK
   submode: JS8
-  visible: true
+  visible: false
+- mode: JT4
+  submode: ""
+  visible: false
+- mode: JT4
+  submode: JT4A
+  visible: false
+- mode: JT4
+  submode: JT4B
+  visible: false
+- mode: JT4
+  submode: JT4C
+  visible: false
+- mode: JT4
+  submode: JT4D
+  visible: false
+- mode: JT4
+  submode: JT4E
+  visible: false
+- mode: JT4
+  submode: JT4F
+  visible: false
+- mode: JT4
+  submode: JT4G
+  visible: false
+- mode: JT65
+  submode: ""
+  visible: false
+- mode: JT65
+  submode: JT65A
+  visible: false
+- mode: JT65
+  submode: JT65B
+  visible: false
+- mode: JT65
+  submode: JT65B2
+  visible: false
+- mode: JT65
+  submode: JT65C
+  visible: false
+- mode: JT65
+  submode: JT65C2
+  visible: false
+- mode: JT6M
+  submode: ""
+  visible: false
+- mode: JT9
+  submode: ""
+  visible: false
+- mode: JT9
+  submode: JT9-1
+  visible: false
+- mode: JT9
+  submode: JT9-10
+  visible: false
+- mode: JT9
+  submode: JT9-2
+  visible: false
+- mode: JT9
+  submode: JT9-30
+  visible: false
+- mode: JT9
+  submode: JT9-5
+  visible: false
+- mode: JT9
+  submode: JT9A
+  visible: false
+- mode: JT9
+  submode: JT9B
+  visible: false
+- mode: JT9
+  submode: JT9C
+  visible: false
+- mode: JT9
+  submode: JT9D
+  visible: false
+- mode: JT9
+  submode: JT9E
+  visible: false
+- mode: JT9
+  submode: JT9E FAST
+  visible: false
+- mode: JT9
+  submode: JT9F
+  visible: false
+- mode: JT9
+  submode: JT9F FAST
+  visible: false
+- mode: JT9
+  submode: JT9G
+  visible: false
+- mode: JT9
+  submode: JT9G FAST
+  visible: false
+- mode: JT9
+  submode: JT9H
+  visible: false
+- mode: JT9
+  submode: JT9H FAST
+  visible: false
+- mode: SSB
+  submode: LSB
+  visible: false
+- mode: MFSK
+  submode: ""
+  visible: false
 - mode: MFSK
   submode: MFSK11
-  visible: true
+  visible: false
 - mode: MFSK
   submode: MFSK128
-  visible: true
+  visible: false
 - mode: MFSK
   submode: MFSK16
-  visible: true
+  visible: false
 - mode: MFSK
   submode: MFSK22
-  visible: true
+  visible: false
 - mode: MFSK
   submode: MFSK31
-  visible: true
+  visible: false
 - mode: MFSK
   submode: MFSK32
-  visible: true
+  visible: false
 - mode: MFSK
   submode: MFSK4
-  visible: true
+  visible: false
 - mode: MFSK
   submode: MFSK64
-  visible: true
+  visible: false
 - mode: MFSK
   submode: MFSK8
-  visible: true
-- mode: MFSK
-  submode: ""
-  visible: true
+  visible: false
 - mode: MSK144
   submode: ""
-  visible: true
+  visible: false
 - mode: MT63
   submode: ""
-  visible: true
+  visible: false
+- mode: OLIVIA
+  submode: ""
+  visible: false
 - mode: OLIVIA
   submode: OLIVIA 16/1000
-  visible: true
+  visible: false
 - mode: OLIVIA
   submode: OLIVIA 16/500
-  visible: true
+  visible: false
 - mode: OLIVIA
   submode: OLIVIA 32/1000
-  visible: true
+  visible: false
 - mode: OLIVIA
   submode: OLIVIA 4/125
-  visible: true
+  visible: false
 - mode: OLIVIA
   submode: OLIVIA 4/250
-  visible: true
+  visible: false
 - mode: OLIVIA
   submode: OLIVIA 8/250
-  visible: true
+  visible: false
 - mode: OLIVIA
   submode: OLIVIA 8/500
-  visible: true
-- mode: OLIVIA
+  visible: false
+- mode: OPERA
   submode: ""
-  visible: true
+  visible: false
 - mode: OPERA
   submode: OPERA-BEACON
-  visible: true
+  visible: false
 - mode: OPERA
   submode: OPERA-QSO
-  visible: true
-- mode: OPERA
+  visible: false
+- mode: PAC
   submode: ""
-  visible: true
+  visible: false
 - mode: PAC
   submode: PAC2
-  visible: true
+  visible: false
 - mode: PAC
   submode: PAC3
-  visible: true
+  visible: false
 - mode: PAC
   submode: PAC4
-  visible: true
-- mode: PAC
+  visible: false
+- mode: PAX
   submode: ""
-  visible: true
+  visible: false
 - mode: PAX
   submode: PAX2
-  visible: true
-- mode: PAX
-  submode: ""
-  visible: true
+  visible: false
+- mode: CW
+  submode: PCW
+  visible: false
 - mode: PKT
   submode: ""
-  visible: true
+  visible: false
 - mode: PSK
-  submode: BPSK125
-  visible: true
-- mode: PSK
-  submode: BPSK31
-  visible: true
-- mode: PSK
-  submode: BPSK63
-  visible: true
-- mode: PSK
-  submode: FSK31
-  visible: true
+  submode: ""
+  visible: false
 - mode: PSK
   submode: PSK10
-  visible: true
+  visible: false
 - mode: PSK
   submode: PSK1000
-  visible: true
+  visible: false
 - mode: PSK
   submode: PSK125
-  visible: true
+  visible: false
 - mode: PSK
   submode: PSK250
-  visible: true
+  visible: false
+- mode: PSK2K
+  submode: PSK2K
+  visible: false
 - mode: PSK
   submode: PSK31
   visible: true
 - mode: PSK
   submode: PSK500
-  visible: true
+  visible: false
 - mode: PSK
   submode: PSK63
-  visible: true
+  visible: false
 - mode: PSK
   submode: PSK63F
-  visible: true
+  visible: false
 - mode: PSK
   submode: PSKAM10
-  visible: true
+  visible: false
 - mode: PSK
   submode: PSKAM31
-  visible: true
+  visible: false
 - mode: PSK
   submode: PSKAM50
-  visible: true
+  visible: false
 - mode: PSK
   submode: PSKFEC31
-  visible: true
-- mode: PSK
-  submode: QPSK125
-  visible: true
-- mode: PSK
-  submode: QPSK250
-  visible: true
-- mode: PSK
-  submode: QPSK31
-  visible: true
-- mode: PSK
-  submode: QPSK500
-  visible: true
-- mode: PSK
-  submode: QPSK63
-  visible: true
-- mode: PSK
-  submode: SIM31
-  visible: true
-- mode: PSK
-  submode: ""
-  visible: true
-- mode: PSK2K
-  submode: PSK2K
-  visible: true
+  visible: false
+- mode: HELL
+  submode: PSKHELL
+  visible: false
 - mode: Q15
   submode: ""
-  visible: true
+  visible: false
+- mode: PSK
+  submode: QPSK125
+  visible: false
+- mode: PSK
+  submode: QPSK250
+  visible: false
+- mode: PSK
+  submode: QPSK31
+  visible: false
+- mode: PSK
+  submode: QPSK500
+  visible: false
+- mode: PSK
+  submode: QPSK63
+  visible: false
+- mode: QRA64
+  submode: ""
+  visible: false
 - mode: QRA64
   submode: QRA64A
-  visible: true
+  visible: false
 - mode: QRA64
   submode: QRA64B
-  visible: true
+  visible: false
 - mode: QRA64
   submode: QRA64C
-  visible: true
+  visible: false
 - mode: QRA64
   submode: QRA64D
-  visible: true
+  visible: false
 - mode: QRA64
   submode: QRA64E
-  visible: true
-- mode: QRA64
+  visible: false
+- mode: ROS
   submode: ""
-  visible: true
+  visible: false
 - mode: ROS
   submode: ROS-EME
-  visible: true
+  visible: false
 - mode: ROS
   submode: ROS-HF
-  visible: true
+  visible: false
 - mode: ROS
   submode: ROS-MF
-  visible: true
-- mode: ROS
-  submode: ""
-  visible: true
-- mode: RTTY
-  submode: ASCI
-  visible: true
+  visible: false
 - mode: RTTY
   submode: ""
   visible: true
 - mode: RTTYM
   submode: ""
-  visible: true
-- mode: SSB
-  submode: LSB
-  visible: true
-- mode: SSB
-  submode: USB
-  visible: true
+  visible: false
+- mode: PSK
+  submode: SIM31
+  visible: false
 - mode: SSB
   submode: ""
   visible: true
 - mode: SSTV
   submode: ""
-  visible: true
+  visible: false
 - mode: T10
   submode: ""
-  visible: true
+  visible: false
 - mode: THOR
   submode: ""
-  visible: true
+  visible: false
+- mode: THRB
+  submode: ""
+  visible: false
 - mode: THRB
   submode: THRBX
-  visible: true
-- mode: THRB
-  submode: ""
-  visible: true
-- mode: TOR
-  submode: AMTORFEC
-  visible: true
-- mode: TOR
-  submode: GTOR
-  visible: true
+  visible: false
 - mode: TOR
   submode: ""
-  visible: true
+  visible: false
+- mode: SSB
+  submode: USB
+  visible: false
 - mode: V4
   submode: ""
-  visible: true
+  visible: false
 - mode: VOI
   submode: ""
-  visible: true
+  visible: false
 - mode: WINMOR
   submode: ""
-  visible: true
+  visible: false
 - mode: WSPR
   submode: ""
+  visible: false
+- mode: MFSK
+  submode: FST4
+  visible: true
+- mode: MFSK
+  submode: Q65
   visible: true
