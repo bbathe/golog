@@ -5,10 +5,12 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"syscall"
 
 	"github.com/bbathe/golog/config"
 	"github.com/bbathe/golog/db"
 	"github.com/tailscale/walk"
+	"github.com/tailscale/win"
 
 	"github.com/tailscale/walk/declarative"
 )
@@ -127,6 +129,7 @@ func OptionsWindow(parent *walk.MainWindow) error {
 		// set common parent for all pop-ups, etc.
 		configForm = configWin.Form()
 
+		assignMissingCtrlIDs(configForm)
 		keepHiddenTabPageSize(configWin)
 
 		// make visible
@@ -203,6 +206,7 @@ func OptionsWindow(parent *walk.MainWindow) error {
 		// set common parent for all pop-ups, etc.
 		configForm = configDlg.Form()
 
+		assignMissingCtrlIDs(configForm)
 		keepHiddenTabPageSize(configDlg)
 
 		// start message loop
@@ -210,6 +214,46 @@ func OptionsWindow(parent *walk.MainWindow) error {
 	}
 
 	return nil
+}
+
+// assignMissingCtrlIDs gives every child a non-zero control ID.
+// Walk creates tab pages as popup windows, so their children never receive
+// IDs. Walk ignores WM_COMMAND when the control ID is 0, which makes the
+// Options browse buttons do nothing.
+func assignMissingCtrlIDs(form walk.Form) {
+	if form == nil {
+		return
+	}
+
+	var hwnds []win.HWND
+	enumProc := syscall.NewCallback(func(hwnd win.HWND, _ uintptr) uintptr {
+		hwnds = append(hwnds, hwnd)
+		return 1
+	})
+	win.EnumChildWindows(form.Handle(), enumProc, 0)
+
+	used := make(map[int32]struct{}, len(hwnds))
+	for _, hwnd := range hwnds {
+		if id := win.GetWindowLong(hwnd, win.GWL_ID); id != 0 {
+			used[id] = struct{}{}
+		}
+	}
+
+	next := int32(1)
+	for _, hwnd := range hwnds {
+		if win.GetWindowLong(hwnd, win.GWL_ID) != 0 {
+			continue
+		}
+		for {
+			if _, exists := used[next]; !exists {
+				break
+			}
+			next++
+		}
+		win.SetWindowLong(hwnd, win.GWL_ID, next)
+		used[next] = struct{}{}
+		next++
+	}
 }
 
 // keepHiddenTabPageSize makes hidden tab pages keep their layout size.
