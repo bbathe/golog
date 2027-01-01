@@ -563,10 +563,10 @@ func GoLogWindow() error {
 						Text:        "Update",
 						ToolTipText: "update QSO in log",
 						MaxSize: declarative.Size{
-							Width: 50,
+							Width: 60,
 						},
 						MinSize: declarative.Size{
-							Width: 50,
+							Width: 60,
 						},
 						OnClicked: func() {
 							err := selectedQSO.UpdateOnlyQSO()
