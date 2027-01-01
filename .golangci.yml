@@ -12,6 +12,6 @@ linters:
     - sqlclosecheck
   settings:
     gocyclo:
-      min-complexity: 30
+      min-complexity: 20
     nakedret:
       max-func-lines: 1

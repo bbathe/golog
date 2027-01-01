@@ -103,56 +103,8 @@ func (har *hamAlertReader) gatherHamAlerts() error {
 	var err error
 	var msg *string
 
-	// login
-	err = har.readAndExpect('\n', "HamAlert")
+	err = har.loginHamAlert()
 	if err != nil {
-		log.Printf("%+v", err)
-		return err
-	}
-
-	// hamalert username
-	err = har.readAndExpect(':', "login:")
-	if err != nil {
-		log.Printf("%+v", err)
-		return err
-	}
-	err = har.writeString(config.ClusterServices.HamAlert.Username)
-	if err != nil {
-		log.Printf("%+v", err)
-		return err
-	}
-
-	// hamalert password
-	err = har.readAndExpect(':', "password:")
-	if err != nil {
-		log.Printf("%+v", err)
-		return err
-	}
-	err = har.writeString(config.ClusterServices.HamAlert.Password)
-	if err != nil {
-		log.Printf("%+v", err)
-		return err
-	}
-
-	// verify greeting
-	msg, err = har.readString('>')
-	if err != nil {
-		log.Printf("%+v", err)
-		return err
-	}
-	if msg == nil {
-		return errEmptyMsg
-	}
-	if !strings.Contains(*msg, fmt.Sprintf("%s de HamAlert", strings.ToUpper(config.ClusterServices.HamAlert.Username))) {
-		err := fmt.Errorf("authentication failure %s", *msg)
-		log.Printf("%+v", err)
-		return err
-	}
-
-	// throw out next line, part of greeting
-	_, err = har.readString('\n')
-	if err != nil {
-		log.Printf("%+v", err)
 		return err
 	}
 
@@ -209,6 +161,59 @@ func (har *hamAlertReader) gatherHamAlerts() error {
 			return err
 		}
 	}
+}
+
+// loginHamAlert completes the HamAlert telnet login and greeting.
+func (har *hamAlertReader) loginHamAlert() error {
+	err := har.readAndExpect('\n', "HamAlert")
+	if err != nil {
+		log.Printf("%+v", err)
+		return err
+	}
+
+	err = har.readAndExpect(':', "login:")
+	if err != nil {
+		log.Printf("%+v", err)
+		return err
+	}
+	err = har.writeString(config.ClusterServices.HamAlert.Username)
+	if err != nil {
+		log.Printf("%+v", err)
+		return err
+	}
+
+	err = har.readAndExpect(':', "password:")
+	if err != nil {
+		log.Printf("%+v", err)
+		return err
+	}
+	err = har.writeString(config.ClusterServices.HamAlert.Password)
+	if err != nil {
+		log.Printf("%+v", err)
+		return err
+	}
+
+	msg, err := har.readString('>')
+	if err != nil {
+		log.Printf("%+v", err)
+		return err
+	}
+	if msg == nil {
+		return errEmptyMsg
+	}
+	if !strings.Contains(*msg, fmt.Sprintf("%s de HamAlert", strings.ToUpper(config.ClusterServices.HamAlert.Username))) {
+		err := fmt.Errorf("authentication failure %s", *msg)
+		log.Printf("%+v", err)
+		return err
+	}
+
+	_, err = har.readString('\n')
+	if err != nil {
+		log.Printf("%+v", err)
+		return err
+	}
+
+	return nil
 }
 
 // StartHamAlerts starts the collection of spots from HamAlert

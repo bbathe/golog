@@ -512,14 +512,7 @@ func GoLogWindow() error {
 						MinSize: declarative.Size{
 							Width: 70,
 						},
-						OnClicked: func() {
-							err := startNewQSO()
-							if err != nil {
-								MsgError(mainWin, err)
-								log.Printf("%+v", err)
-								return
-							}
-						},
+						OnClicked: onNewQSO,
 					},
 					declarative.PushButton{
 						Text:        "Add",
@@ -530,26 +523,7 @@ func GoLogWindow() error {
 						MinSize: declarative.Size{
 							Width: 70,
 						},
-						OnClicked: func() {
-							// log under current station callsign
-							selectedQSO.StationCallsign = config.Station.Callsign
-
-							err := selectedQSO.Add()
-							if err != nil {
-								MsgError(mainWin, err)
-								log.Printf("%+v", err)
-								return
-							}
-
-							err = startNewQSO()
-							if err != nil {
-								MsgError(mainWin, err)
-								log.Printf("%+v", err)
-								return
-							}
-
-							qsomodel.ResetRows()
-						},
+						OnClicked: onAddQSO,
 					},
 					declarative.PushButton{
 						Text:        "Update",
@@ -560,25 +534,7 @@ func GoLogWindow() error {
 						MinSize: declarative.Size{
 							Width: 70,
 						},
-						OnClicked: func() {
-							err := selectedQSO.UpdateOnlyQSO()
-							if err != nil {
-								MsgError(mainWin, err)
-								log.Printf("%+v", err)
-								return
-							}
-
-							// refresh
-							*selectedQSO = qso.QSO{}
-							err = bndSelectedQSO.Reset()
-							if err != nil {
-								MsgError(mainWin, err)
-								log.Printf("%+v", err)
-								return
-							}
-
-							qsomodel.ResetRows()
-						},
+						OnClicked: onUpdateQSO,
 					},
 					declarative.PushButton{
 						Text:        "Delete",
@@ -589,40 +545,7 @@ func GoLogWindow() error {
 						MinSize: declarative.Size{
 							Width: 70,
 						},
-						OnClicked: func() {
-							if selectedQSO.ID == 0 {
-								err := fmt.Errorf("select a QSO in the log first")
-								MsgError(mainWin, err)
-								log.Printf("%+v", err)
-								return
-							}
-
-							if !MsgYesNo(
-								mainWin,
-								"Delete this QSO?",
-								fmt.Sprintf("%s on %s at %s UTC", selectedQSO.Call, selectedQSO.Date, selectedQSO.Time),
-							) {
-								return
-							}
-
-							err := selectedQSO.Delete()
-							if err != nil {
-								MsgError(mainWin, err)
-								log.Printf("%+v", err)
-								return
-							}
-
-							// refresh
-							*selectedQSO = qso.QSO{}
-							err = bndSelectedQSO.Reset()
-							if err != nil {
-								MsgError(mainWin, err)
-								log.Printf("%+v", err)
-								return
-							}
-
-							qsomodel.ResetRows()
-						},
+						OnClicked: onDeleteQSO,
 					},
 					declarative.PushButton{
 						Text:        "Search",
@@ -669,18 +592,7 @@ func GoLogWindow() error {
 						MinSize: declarative.Size{
 							Width: 70,
 						},
-						OnClicked: func() {
-							// refresh
-							*selectedQSO = qso.QSO{}
-							err := bndSelectedQSO.Reset()
-							if err != nil {
-								MsgError(mainWin, err)
-								log.Printf("%+v", err)
-								return
-							}
-
-							qsomodel.ClearSearch()
-						},
+						OnClicked: onCancelQSO,
 					},
 				},
 			},
@@ -753,6 +665,100 @@ func GoLogWindow() error {
 	walk.App().Run()
 
 	return nil
+}
+
+func onNewQSO() {
+	err := startNewQSO()
+	if err != nil {
+		MsgError(mainWin, err)
+		log.Printf("%+v", err)
+	}
+}
+
+func onAddQSO() {
+	// log under current station callsign
+	selectedQSO.StationCallsign = config.Station.Callsign
+
+	err := selectedQSO.Add()
+	if err != nil {
+		MsgError(mainWin, err)
+		log.Printf("%+v", err)
+		return
+	}
+
+	err = startNewQSO()
+	if err != nil {
+		MsgError(mainWin, err)
+		log.Printf("%+v", err)
+		return
+	}
+
+	qsomodel.ResetRows()
+}
+
+func onUpdateQSO() {
+	err := selectedQSO.UpdateOnlyQSO()
+	if err != nil {
+		MsgError(mainWin, err)
+		log.Printf("%+v", err)
+		return
+	}
+
+	*selectedQSO = qso.QSO{}
+	err = bndSelectedQSO.Reset()
+	if err != nil {
+		MsgError(mainWin, err)
+		log.Printf("%+v", err)
+		return
+	}
+
+	qsomodel.ResetRows()
+}
+
+func onDeleteQSO() {
+	if selectedQSO.ID == 0 {
+		err := fmt.Errorf("select a QSO in the log first")
+		MsgError(mainWin, err)
+		log.Printf("%+v", err)
+		return
+	}
+
+	if !MsgYesNo(
+		mainWin,
+		"Delete this QSO?",
+		fmt.Sprintf("%s on %s at %s UTC", selectedQSO.Call, selectedQSO.Date, selectedQSO.Time),
+	) {
+		return
+	}
+
+	err := selectedQSO.Delete()
+	if err != nil {
+		MsgError(mainWin, err)
+		log.Printf("%+v", err)
+		return
+	}
+
+	*selectedQSO = qso.QSO{}
+	err = bndSelectedQSO.Reset()
+	if err != nil {
+		MsgError(mainWin, err)
+		log.Printf("%+v", err)
+		return
+	}
+
+	qsomodel.ResetRows()
+}
+
+func onCancelQSO() {
+	*selectedQSO = qso.QSO{}
+	err := bndSelectedQSO.Reset()
+	if err != nil {
+		MsgError(mainWin, err)
+		log.Printf("%+v", err)
+		return
+	}
+
+	qsomodel.ClearSearch()
 }
 
 func startNewQSO() error {

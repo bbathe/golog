@@ -77,52 +77,10 @@ func uploadQSOsToClublog(qsos []qso.QSO) error {
 
 	reqBody := &bytes.Buffer{}
 	w := multipart.NewWriter(reqBody)
-	var url string
 
-	// handle with bulk call or realtime call?
-	if len(qsos) > 1 {
-		// open file with qso data
-		f, err := os.Open(fname)
-		if err != nil {
-			log.Printf("%+v", err)
-			return err
-		}
-		defer func() {
-			if cerr := f.Close(); cerr != nil {
-				log.Printf("%+v", cerr)
-			}
-		}()
-
-		// create & populate form part with file data
-		p, err := w.CreateFormFile("file", filepath.Base(fname))
-		if err != nil {
-			log.Printf("%+v", err)
-			return err
-		}
-		_, err = io.Copy(p, f)
-		if err != nil {
-			log.Printf("%+v", err)
-			return err
-		}
-
-		url = "https://clublog.org/putlogs.php"
-	} else {
-		// single adif record upload
-		qsos = qsos[0:1]
-
-		s, err := adif.QSOToADIFRecord(qsos[0])
-		if err != nil {
-			log.Printf("%+v", err)
-			return err
-		}
-
-		err = w.WriteField("adif", s)
-		if err != nil {
-			log.Printf("%+v", err)
-			return err
-		}
-
-		url = "https://clublog.org/realtime.php"
+	url, err := writeClublogQSOData(w, qsos, fname)
+	if err != nil {
+		return err
 	}
 
 	// set the other form fields required
@@ -208,4 +166,48 @@ func uploadQSOsToClublog(qsos []qso.QSO) error {
 	}
 
 	return nil
+}
+
+// writeClublogQSOData adds either a bulk ADIF file or one realtime record
+// and returns the Club Log URL for that upload.
+func writeClublogQSOData(w *multipart.Writer, qsos []qso.QSO, fname string) (string, error) {
+	if len(qsos) > 1 {
+		f, err := os.Open(fname)
+		if err != nil {
+			log.Printf("%+v", err)
+			return "", err
+		}
+		defer func() {
+			if cerr := f.Close(); cerr != nil {
+				log.Printf("%+v", cerr)
+			}
+		}()
+
+		p, err := w.CreateFormFile("file", filepath.Base(fname))
+		if err != nil {
+			log.Printf("%+v", err)
+			return "", err
+		}
+		_, err = io.Copy(p, f)
+		if err != nil {
+			log.Printf("%+v", err)
+			return "", err
+		}
+
+		return "https://clublog.org/putlogs.php", nil
+	}
+
+	s, err := adif.QSOToADIFRecord(qsos[0])
+	if err != nil {
+		log.Printf("%+v", err)
+		return "", err
+	}
+
+	err = w.WriteField("adif", s)
+	if err != nil {
+		log.Printf("%+v", err)
+		return "", err
+	}
+
+	return "https://clublog.org/realtime.php", nil
 }

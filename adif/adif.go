@@ -142,24 +142,29 @@ func QSOFromADIFRecord(record string) (*qso.QSO, error) {
 		}
 	})
 
+	applyADIFFixups(&qso, submode, freq, timeOn, timeOff)
+
+	return &qso, nil
+}
+
+// applyADIFFixups fills band, mode, and time after the ADIF fields are read.
+func applyADIFFixups(q *qso.QSO, submode, freq, timeOn, timeOff string) {
 	// ADIF allows BAND, FREQ, or both. Keep BAND when it is present.
-	if qso.Band == "" && freq != "" {
-		qso.Band = bandFromFreq(freq)
+	if q.Band == "" && freq != "" {
+		q.Band = bandFromFreq(freq)
 	}
 
 	// fixup mode/submode
-	qso.Mode = config.LookupMode(qso.Mode, submode)
+	q.Mode = config.LookupMode(q.Mode, submode)
 
 	// figure out qso time
 	// jtdx will sometimes generate zero time_on
-	qso.Time = timeOn
-	if qso.Mode == "FT8" || qso.Mode == "FT4" {
+	q.Time = timeOn
+	if q.Mode == "FT8" || q.Mode == "FT4" {
 		if timeOn == "00:00" && timeOff != "" {
-			qso.Time = timeOff
+			q.Time = timeOff
 		}
 	}
-
-	return &qso, nil
 }
 
 // recordsFromADI returns complete ADI records, skipping an optional header.
