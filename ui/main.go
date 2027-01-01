@@ -254,9 +254,11 @@ func GoLogWindow() error {
 										},
 									},
 									declarative.PushButton{
-										AssignTo:    &pbCurrentDate,
-										Text:        "\U0001F4C5",
-										ToolTipText: "set to current date",
+										AssignTo:       &pbCurrentDate,
+										Text:           "\U0001F4C5",
+										ToolTipText:    "set to current date",
+										UseLayoutFlags: true,
+										LayoutFlags:    walk.GrowableHorz | walk.GrowableVert,
 										MaxSize: declarative.Size{
 											Width: 30,
 										},
@@ -311,9 +313,11 @@ func GoLogWindow() error {
 										},
 									},
 									declarative.PushButton{
-										AssignTo:    &pbCurrentTime,
-										Text:        "\U0001F551",
-										ToolTipText: "set to current time",
+										AssignTo:       &pbCurrentTime,
+										Text:           "\U0001F551",
+										ToolTipText:    "set to current time",
+										UseLayoutFlags: true,
+										LayoutFlags:    walk.GrowableHorz | walk.GrowableVert,
 										MaxSize: declarative.Size{
 											Width: 30,
 										},
@@ -369,9 +373,11 @@ func GoLogWindow() error {
 										},
 									},
 									declarative.PushButton{
-										AssignTo:    &pbQRZ,
-										Text:        "\U0001F310",
-										ToolTipText: "visit QRZ.com page",
+										AssignTo:       &pbQRZ,
+										Text:           "\U0001F310",
+										ToolTipText:    "visit QRZ.com page",
+										UseLayoutFlags: true,
+										LayoutFlags:    walk.GrowableHorz | walk.GrowableVert,
 										MaxSize: declarative.Size{
 											Width: 30,
 										},

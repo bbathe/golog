@@ -49,9 +49,11 @@ func importADIF(parent walk.Form) error {
 								},
 							},
 							declarative.PushButton{
-								Text:    "\u2026",
-								MaxSize: declarative.Size{Width: 30},
-								MinSize: declarative.Size{Width: 30},
+								Text:           "\u2026",
+								UseLayoutFlags: true,
+								LayoutFlags:    walk.GrowableHorz | walk.GrowableVert,
+								MaxSize:        declarative.Size{Width: 30},
+								MinSize:        declarative.Size{Width: 30},
 								Font: declarative.Font{
 									Family:    "MS Shell Dlg 2",
 									PointSize: 9,

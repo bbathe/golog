@@ -345,9 +345,11 @@ func tabConfigGeneral() declarative.TabPage {
 								},
 							},
 							declarative.PushButton{
-								Text:    "\u2026",
-								MaxSize: declarative.Size{Width: 30},
-								MinSize: declarative.Size{Width: 30},
+								Text:           "\u2026",
+								UseLayoutFlags: true,
+								LayoutFlags:    walk.GrowableHorz | walk.GrowableVert,
+								MaxSize:        declarative.Size{Width: 30},
+								MinSize:        declarative.Size{Width: 30},
 								Font: declarative.Font{
 									Family:    "MS Shell Dlg 2",
 									PointSize: 9,
@@ -440,9 +442,11 @@ func tabConfigGeneral() declarative.TabPage {
 								},
 							},
 							declarative.PushButton{
-								Text:    "\u2026",
-								MaxSize: declarative.Size{Width: 30},
-								MinSize: declarative.Size{Width: 30},
+								Text:           "\u2026",
+								UseLayoutFlags: true,
+								LayoutFlags:    walk.GrowableHorz | walk.GrowableVert,
+								MaxSize:        declarative.Size{Width: 30},
+								MinSize:        declarative.Size{Width: 30},
 								Font: declarative.Font{
 									Family:    "MS Shell Dlg 2",
 									PointSize: 9,
@@ -491,9 +495,11 @@ func tabConfigGeneral() declarative.TabPage {
 								},
 							},
 							declarative.PushButton{
-								Text:    "\u2026",
-								MaxSize: declarative.Size{Width: 30},
-								MinSize: declarative.Size{Width: 30},
+								Text:           "\u2026",
+								UseLayoutFlags: true,
+								LayoutFlags:    walk.GrowableHorz | walk.GrowableVert,
+								MaxSize:        declarative.Size{Width: 30},
+								MinSize:        declarative.Size{Width: 30},
 								Font: declarative.Font{
 									Family:    "MS Shell Dlg 2",
 									PointSize: 9,
@@ -579,9 +585,11 @@ func tabConfigSourceFiles() declarative.TabPage {
 								ReadOnly: true,
 							},
 							declarative.PushButton{
-								Text:    "\u2026",
-								MaxSize: declarative.Size{Width: 30},
-								MinSize: declarative.Size{Width: 30},
+								Text:           "\u2026",
+								UseLayoutFlags: true,
+								LayoutFlags:    walk.GrowableHorz | walk.GrowableVert,
+								MaxSize:        declarative.Size{Width: 30},
+								MinSize:        declarative.Size{Width: 30},
 								Font: declarative.Font{
 									Family:    "MS Shell Dlg 2",
 									PointSize: 9,
@@ -725,9 +733,11 @@ func tabConfigLogbookServices() declarative.TabPage {
 										},
 									},
 									declarative.PushButton{
-										Text:    "\u2026",
-										MaxSize: declarative.Size{Width: 30},
-										MinSize: declarative.Size{Width: 30},
+										Text:           "\u2026",
+										UseLayoutFlags: true,
+										LayoutFlags:    walk.GrowableHorz | walk.GrowableVert,
+										MaxSize:        declarative.Size{Width: 30},
+										MinSize:        declarative.Size{Width: 30},
 										Font: declarative.Font{
 											Family:    "MS Shell Dlg 2",
 											PointSize: 9,
@@ -1187,9 +1197,11 @@ func tabConfigLookups() declarative.TabPage {
 								ReadOnly: true,
 							},
 							declarative.PushButton{
-								Text:    "\u2026",
-								MaxSize: declarative.Size{Width: 30},
-								MinSize: declarative.Size{Width: 30},
+								Text:           "\u2026",
+								UseLayoutFlags: true,
+								LayoutFlags:    walk.GrowableHorz | walk.GrowableVert,
+								MaxSize:        declarative.Size{Width: 30},
+								MinSize:        declarative.Size{Width: 30},
 								Font: declarative.Font{
 									Family:    "MS Shell Dlg 2",
 									PointSize: 9,
