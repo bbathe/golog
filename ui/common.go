@@ -110,6 +110,67 @@ func drawCellStyles(tv *walk.TableView, style *walk.CellStyle, sb walk.SorterBas
 	}
 }
 
+// capAdjacentButtonRows keeps a button that sits next to a LineEdit at the field height.
+// GrowableVert stretches the button to its row, and that flag also lets parent rows grow,
+// so the field-and-button row is capped to the field height.
+func capAdjacentButtonRows(w walk.Window) {
+	if w == nil {
+		return
+	}
+
+	if tw, ok := w.(*walk.TabWidget); ok {
+		pages := tw.Pages()
+		for i := 0; i < pages.Len(); i++ {
+			capAdjacentButtonRows(pages.At(i))
+		}
+		return
+	}
+
+	c, ok := w.(walk.Container)
+	if !ok {
+		return
+	}
+	children := c.Children()
+	if children == nil {
+		return
+	}
+
+	if children.Len() == 2 {
+		field, fieldOK := children.At(0).(*walk.LineEdit)
+		_, buttonOK := children.At(1).(*walk.PushButton)
+		if fieldOK && buttonOK {
+			h := field.HeightPixels()
+			if h <= 0 {
+				h = field.SizeHint().Height
+			}
+			if h > 0 {
+				cb := c.AsContainerBase()
+				max := cb.MaxSizePixels()
+				if max.Height != h {
+					max.Height = h
+					if err := cb.SetMinMaxSizePixels(cb.MinSizePixels(), max); err != nil {
+						log.Printf("%+v", err)
+					} else {
+						cb.RequestLayout()
+					}
+				}
+				if widget, ok := c.(walk.Widget); ok {
+					if parent, ok := widget.Parent().(walk.Widget); ok {
+						if err := parent.SetAlignment(walk.AlignHNearVNear); err != nil {
+							log.Printf("%+v", err)
+						}
+					}
+				}
+			}
+			return
+		}
+	}
+
+	for i := 0; i < children.Len(); i++ {
+		capAdjacentButtonRows(children.At(i))
+	}
+}
+
 // launchQRZPage opens the users default web browser to the qso partners QRZ.com page
 func launchQRZPage(call string) error {
 	u := "https://www.qrz.com"

@@ -131,6 +131,10 @@ func OptionsWindow(parent *walk.MainWindow) error {
 
 		assignMissingCtrlIDs(configForm)
 		keepHiddenTabPageSize(configWin)
+		capAdjacentButtonRows(configWin)
+		configWin.SizeChanged().Attach(func() {
+			capAdjacentButtonRows(configWin)
+		})
 
 		// make visible
 		configWin.SetVisible(true)
@@ -208,6 +212,10 @@ func OptionsWindow(parent *walk.MainWindow) error {
 
 		assignMissingCtrlIDs(configForm)
 		keepHiddenTabPageSize(configDlg)
+		capAdjacentButtonRows(configDlg)
+		configDlg.SizeChanged().Attach(func() {
+			capAdjacentButtonRows(configDlg)
+		})
 
 		// start message loop
 		runDialog(configDlg, parent)

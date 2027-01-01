@@ -161,6 +161,11 @@ func importADIF(parent walk.Form) error {
 		return err
 	}
 
+	capAdjacentButtonRows(adifDlg)
+	adifDlg.SizeChanged().Attach(func() {
+		capAdjacentButtonRows(adifDlg)
+	})
+
 	// start message loop
 	runDialog(adifDlg, parent)
 

@@ -36,6 +36,7 @@ var (
 	formFieldLayout = declarative.VBox{
 		Margins:     declarative.Margins{Left: 9, Top: 9, Right: 9},
 		MarginsZero: true,
+		Alignment:   declarative.AlignHNearVNear,
 	}
 )
 
@@ -686,6 +687,11 @@ func GoLogWindow() error {
 		log.Printf("%+v", err)
 		return err
 	}
+
+	capAdjacentButtonRows(mainWin)
+	mainWin.SizeChanged().Attach(func() {
+		capAdjacentButtonRows(mainWin)
+	})
 
 	// set window position based on config
 	err = mainWin.SetBounds(config.UI.MainWinRectangle.ToBounds())
