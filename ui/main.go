@@ -29,6 +29,14 @@ var (
 	qsomodel       *QSOModel
 	selectedQSO    = &qso.QSO{}
 	bndSelectedQSO *walk.DataBinder
+
+	// Field columns keep the default side and top margins. The bottom margin
+	// is zero so the button row can sit under the edits with only the window
+	// spacing between them.
+	formFieldLayout = declarative.VBox{
+		Margins:     declarative.Margins{Left: 9, Top: 9, Right: 9},
+		MarginsZero: true,
+	}
 )
 
 func init() {
@@ -220,7 +228,7 @@ func GoLogWindow() error {
 				},
 				Children: []declarative.Widget{
 					declarative.Composite{
-						Layout: declarative.VBox{},
+						Layout: formFieldLayout,
 						Children: []declarative.Widget{
 							declarative.Label{
 								Text: "Date",
@@ -277,7 +285,7 @@ func GoLogWindow() error {
 						},
 					},
 					declarative.Composite{
-						Layout: declarative.VBox{},
+						Layout: formFieldLayout,
 						Children: []declarative.Widget{
 							declarative.Label{
 								Text: "Time",
@@ -334,7 +342,7 @@ func GoLogWindow() error {
 						},
 					},
 					declarative.Composite{
-						Layout: declarative.VBox{},
+						Layout: formFieldLayout,
 						Children: []declarative.Widget{
 							declarative.Label{
 								Text: "Callsign",
@@ -388,7 +396,7 @@ func GoLogWindow() error {
 						},
 					},
 					declarative.Composite{
-						Layout: declarative.VBox{},
+						Layout: formFieldLayout,
 						Children: []declarative.Widget{
 							declarative.Label{
 								Text: "Band",
@@ -408,7 +416,7 @@ func GoLogWindow() error {
 						},
 					},
 					declarative.Composite{
-						Layout: declarative.VBox{},
+						Layout: formFieldLayout,
 						Children: []declarative.Widget{
 							declarative.Label{
 								Text: "Mode",
@@ -428,7 +436,7 @@ func GoLogWindow() error {
 						},
 					},
 					declarative.Composite{
-						Layout: declarative.VBox{},
+						Layout: formFieldLayout,
 						Children: []declarative.Widget{
 							declarative.Label{
 								Text: "RST Rcvd",
@@ -454,7 +462,7 @@ func GoLogWindow() error {
 						},
 					},
 					declarative.Composite{
-						Layout: declarative.VBox{},
+						Layout: formFieldLayout,
 						Children: []declarative.Widget{
 							declarative.Label{
 								Text: "RST Sent",
@@ -482,7 +490,10 @@ func GoLogWindow() error {
 				},
 			},
 			declarative.Composite{
-				Layout: declarative.HBox{},
+				Layout: declarative.HBox{
+					Margins:     declarative.Margins{Left: 9, Right: 9, Bottom: 9},
+					MarginsZero: true,
+				},
 				Children: []declarative.Widget{
 					declarative.PushButton{
 						Text:        "New",
