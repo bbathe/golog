@@ -1,6 +1,7 @@
 package tasks
 
 import (
+	"errors"
 	"io"
 	"log"
 	"os"
@@ -9,6 +10,7 @@ import (
 
 	"github.com/bbathe/golog/adif"
 	"github.com/bbathe/golog/config"
+	"github.com/bbathe/golog/models/qso"
 )
 
 var muxSourceFiles sync.Mutex
@@ -72,7 +74,7 @@ func SourceFiles() error {
 				// got to the end of a record?
 				if strings.HasSuffix(lowerRecord, "<eor>") {
 					// parse record to QSO
-					qso, err := adif.QSOFromADIFRecord(record)
+					newQSO, err := adif.QSOFromADIFRecord(record)
 					if err != nil {
 						log.Printf("%+v", err)
 						closeSourceFile()
@@ -80,13 +82,13 @@ func SourceFiles() error {
 					}
 
 					// if not set, assume current station callsign
-					if qso.StationCallsign == "" {
-						qso.StationCallsign = config.Station.Callsign
+					if newQSO.StationCallsign == "" {
+						newQSO.StationCallsign = config.Station.Callsign
 					}
 
-					// persist to database
-					err = qso.Add()
-					if err != nil {
+					// persist to database; skip duplicates already in the log
+					err = newQSO.Add()
+					if err != nil && !errors.Is(err, qso.ErrAlreadyInLog) {
 						log.Printf("%+v", err)
 						closeSourceFile()
 						return err

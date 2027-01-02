@@ -159,6 +159,9 @@ const (
 var (
 	errNoConnection = fmt.Errorf("no database connection")
 
+	// ErrAlreadyInLog is returned by Add when the QSO is already in the log.
+	ErrAlreadyInLog = fmt.Errorf("this QSO is already in the log")
+
 	handlers []QSOChangeEventHandler
 )
 
@@ -299,9 +302,7 @@ func (qso *QSO) Add() error {
 		return err
 	}
 	if n == 0 {
-		err = fmt.Errorf("this QSO is already in the log")
-		log.Printf("%+v", err)
-		return err
+		return ErrAlreadyInLog
 	}
 
 	publishQSOChange()
