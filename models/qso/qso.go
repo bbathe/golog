@@ -310,27 +310,29 @@ func (qso *QSO) Add() error {
 
 // BulkAdd inserts all QSOs into the qso database
 // assumes qso.LoadedAt was already set
-func BulkAdd(qsos []QSO) error {
+// returns the number of QSOs inserted; duplicates are skipped
+func BulkAdd(qsos []QSO) (int, error) {
 	var err error
+	added := 0
 
 	if db.QSODb == nil {
 		err = errNoConnection
 		log.Printf("%+v", err)
-		return err
+		return 0, err
 	}
 
 	// in a transaction
 	tx, err := db.QSODb.Beginx()
 	if err != nil {
 		log.Printf("%+v", err)
-		return err
+		return 0, err
 	}
 	defer rollbackQSOTx(tx, &err)
 
 	qsoInsert, err := tx.PrepareNamed(stmtQSOInsert)
 	if err != nil {
 		log.Printf("%+v", err)
-		return err
+		return 0, err
 	}
 	defer closeNamedStmt(qsoInsert)
 
@@ -339,25 +341,32 @@ func BulkAdd(qsos []QSO) error {
 		err = qso.Validate(false)
 		if err != nil {
 			log.Printf("%+v", err)
-			return err
+			return 0, err
 		}
 
 		// create qso record
-		_, err = qsoInsert.Exec(qso)
+		result, err := qsoInsert.Exec(qso)
 		if err != nil {
 			log.Printf("%+v", err)
-			return err
+			return 0, err
 		}
+
+		n, err := result.RowsAffected()
+		if err != nil {
+			log.Printf("%+v", err)
+			return 0, err
+		}
+		added += int(n)
 	}
 
 	err = tx.Commit()
 	if err != nil {
 		log.Printf("%+v", err)
-		return err
+		return 0, err
 	}
 
 	publishQSOChange()
-	return nil
+	return added, nil
 }
 
 // UpdateOnlyQSO updates the QSO only fields in the qso database

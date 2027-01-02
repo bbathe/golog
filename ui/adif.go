@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"fmt"
 	"log"
 
 	"github.com/bbathe/golog/adif"
@@ -9,6 +10,20 @@ import (
 
 	"github.com/tailscale/walk/declarative"
 )
+
+func qslFromAlreadySent(alreadySent bool) qso.QSLSent {
+	if alreadySent {
+		return qso.Sent
+	}
+	return qso.NotSent
+}
+
+func importedQSOText(n int) string {
+	if n == 1 {
+		return "imported 1 QSO"
+	}
+	return fmt.Sprintf("imported %d QSOs", n)
+}
 
 // importADIF drives the user thru importing QSOs from an ADIF file
 func importADIF(parent walk.Form) error {
@@ -81,19 +96,19 @@ func importADIF(parent walk.Form) error {
 				Layout: declarative.HBox{},
 				Children: []declarative.Widget{
 					declarative.RadioButtonGroupBox{
-						Title:  "QSL to Logbook Services",
-						Layout: declarative.HBox{},
+						Title:  "Already sent",
+						Layout: declarative.VBox{},
 						Children: []declarative.Widget{
 							declarative.CheckBox{
-								Text:     "LoTW",
+								Text:     "Already sent to LoTW",
 								AssignTo: &cbLoTW,
 							},
 							declarative.CheckBox{
-								Text:     "QRZ",
+								Text:     "Already sent to QRZ",
 								AssignTo: &cbQRZ,
 							},
 							declarative.CheckBox{
-								Text:     "Club Log",
+								Text:     "Already sent to Club Log",
 								AssignTo: &cbClublog,
 							},
 						},
@@ -108,37 +123,33 @@ func importADIF(parent walk.Form) error {
 						Text: "OK",
 						OnClicked: func() {
 							fname := leADIFFile.Text()
-							if fname != "" {
-								qsllotw := qso.Sent
-								if cbLoTW.Checked() {
-									qsllotw = qso.NotSent
-								}
-
-								qslqrz := qso.Sent
-								if cbQRZ.Checked() {
-									qslqrz = qso.NotSent
-								}
-
-								qslclublog := qso.Sent
-								if cbClublog.Checked() {
-									qslclublog = qso.NotSent
-								}
-
-								qs, err := adif.ReadFromFile(fname, qsllotw, qslqrz, qslclublog)
-								if err != nil {
-									MsgError(nil, err)
-									log.Printf("%+v", err)
-									return
-								}
-
-								err = qso.BulkAdd(qs)
-								if err != nil {
-									MsgError(nil, err)
-									log.Printf("%+v", err)
-									return
-								}
+							if fname == "" {
+								err := fmt.Errorf("select an ADIF file to import")
+								MsgError(adifDlg, err)
+								log.Printf("%+v", err)
+								return
 							}
 
+							qs, err := adif.ReadFromFile(
+								fname,
+								qslFromAlreadySent(cbLoTW.Checked()),
+								qslFromAlreadySent(cbQRZ.Checked()),
+								qslFromAlreadySent(cbClublog.Checked()),
+							)
+							if err != nil {
+								MsgError(adifDlg, err)
+								log.Printf("%+v", err)
+								return
+							}
+
+							added, err := qso.BulkAdd(qs)
+							if err != nil {
+								MsgError(adifDlg, err)
+								log.Printf("%+v", err)
+								return
+							}
+
+							MsgInformation(adifDlg, importedQSOText(added))
 							adifDlg.Accept()
 						},
 					},
