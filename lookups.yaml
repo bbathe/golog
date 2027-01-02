@@ -205,8 +205,8 @@ modes:
 - mode: MFSK
   submode: FSQCALL
   visible: false
-- mode: FT2
-  submode: ""
+- mode: MFSK
+  submode: FT2
   visible: true
 - mode: MFSK
   submode: FT4
