@@ -100,15 +100,15 @@ func importADIF(parent walk.Form) error {
 						Layout: declarative.VBox{},
 						Children: []declarative.Widget{
 							declarative.CheckBox{
-								Text:     "Already sent to LoTW",
+								Text:     "LoTW",
 								AssignTo: &cbLoTW,
 							},
 							declarative.CheckBox{
-								Text:     "Already sent to QRZ",
+								Text:     "QRZ",
 								AssignTo: &cbQRZ,
 							},
 							declarative.CheckBox{
-								Text:     "Already sent to Club Log",
+								Text:     "Club Log",
 								AssignTo: &cbClublog,
 							},
 						},
