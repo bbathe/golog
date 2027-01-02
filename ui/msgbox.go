@@ -2,10 +2,28 @@ package ui
 
 import (
 	"log"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/tailscale/walk"
 	"github.com/tailscale/win"
 )
+
+// dialogText capitalizes the first letter for Windows dialog display.
+// Go error strings stay lowercase; this only changes what the user sees.
+func dialogText(s string) string {
+	if s == "" {
+		return s
+	}
+
+	r, n := utf8.DecodeRuneInString(s)
+	u := unicode.ToUpper(r)
+	if u == r {
+		return s
+	}
+
+	return string(u) + s[n:]
+}
 
 func showTaskDialog(p walk.Form, content string, icon walk.TaskDialogSystemIcon) {
 	_, err := walk.NewTaskDialog().Show(walk.TaskDialogOpts{
@@ -22,12 +40,12 @@ func showTaskDialog(p walk.Form, content string, icon walk.TaskDialogSystemIcon)
 
 // MsgError displays dialog to user with error details
 func MsgError(p walk.Form, err error) {
-	showTaskDialog(p, err.Error(), walk.TaskDialogSystemIconError)
+	showTaskDialog(p, dialogText(err.Error()), walk.TaskDialogSystemIconError)
 }
 
 // MsgInformation displays dialog to user with non-error information
 func MsgInformation(p walk.Form, info string) {
-	showTaskDialog(p, info, walk.TaskDialogSystemIconInformation)
+	showTaskDialog(p, dialogText(info), walk.TaskDialogSystemIconInformation)
 }
 
 // MsgYesNo asks a yes or no question and reports whether the user chose Yes.
